@@ -1,0 +1,182 @@
+/*
+ * OpenSCAD / 3D modelling theme for the OpenSCAD kurs website.
+ *
+ * Ideas used:
+ *  - Colours: OpenSCAD's preview colours: yellow for objects,
+ *    green for the cut faces of a difference(),
+ *    and the light 'Cornfield' background
+ *  - Header: a small yellow cube, as in the OpenSCAD preview
+ *  - Content background: the faint grid of the 3D view,
+ *    with the red X, green Y and blue Z axes
+ *  - Headings: OpenSCAD code, e.g. 'module ...() {'
+ */
+
+:root {
+  --openscad-yellow: #f9d72c;
+  --openscad-yellow-dark: #d4b20e;
+  --openscad-yellow-shade: #b89a0c;
+  --openscad-green: #9dcb51;
+  --openscad-green-dark: #6e9a2a;
+  --cornfield: #ffffe5;
+  --openscad-dark: #2e2e2e;
+  --x-axis-red: #e03131;
+  --y-axis-green: #2f9e44;
+  --z-axis-blue: #1971c2;
+  --view-grid: rgba(0, 0, 0, 0.045);
+}
+
+[data-md-color-scheme="slate"] {
+  --view-grid: rgba(255, 255, 255, 0.035);
+}
+
+/* Colours used by the theme itself */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: var(--openscad-dark);
+  --md-primary-fg-color--light: #444;
+  --md-primary-fg-color--dark: #1e1e1e;
+  --md-accent-fg-color: var(--openscad-green-dark);
+  --md-typeset-a-color: #8a6d00;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #fffff4;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: var(--openscad-yellow);
+}
+
+/* Header: dark, with a yellow line like the preview's objects */
+.md-header {
+  position: relative;
+  background-color: var(--openscad-dark);
+  border-bottom: 3px solid var(--openscad-yellow);
+}
+
+/* A small yellow cube, drawn as three shaded faces */
+.md-header::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  width: 20px;
+  height: 23px;
+  background: conic-gradient(
+    from -60deg at 50% 50%,
+    var(--openscad-yellow-dark) 0 120deg,
+    var(--openscad-yellow-shade) 120deg 240deg,
+    var(--openscad-yellow) 240deg 360deg
+  );
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  animation: bob-cube 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes bob-cube {
+  50% { transform: translateY(-3px); }
+}
+
+/* Tabs: the toolbar */
+.md-tabs {
+  background-color: #3a3a3a;
+}
+
+.md-tabs__link--active,
+.md-tabs__link:hover {
+  color: var(--openscad-yellow);
+  opacity: 1;
+}
+
+/* Content background: the grid of the 3D view,
+   with the axes along the edges */
+.md-main {
+  background-image:
+    linear-gradient(var(--view-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--view-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  box-shadow:
+    inset 3px 0 0 rgba(47, 158, 68, 0.3),
+    inset 0 -3px 0 rgba(224, 49, 49, 0.3);
+}
+
+/* h1: a yellow object with a green cut, as after a difference() */
+.md-typeset h1 {
+  font-weight: 700;
+  padding-bottom: 0.4em;
+  background-image: linear-gradient(
+    90deg,
+    var(--openscad-yellow) 0 70%,
+    var(--openscad-green) 70% 85%,
+    var(--openscad-yellow) 85% 100%
+  );
+  background-size: 100% 6px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+}
+
+/* h2: an OpenSCAD module, like 'module ...() {' */
+.md-typeset h2::before {
+  content: "module ";
+  font-family: var(--md-code-font-family), monospace;
+  color: var(--z-axis-blue);
+  font-weight: 400;
+}
+
+/* h3: an OpenSCAD comment */
+.md-typeset h3::before {
+  content: "// ";
+  font-family: var(--md-code-font-family), monospace;
+  color: var(--y-axis-green);
+  font-weight: 400;
+}
+
+.md-typeset h2 .headerlink,
+.md-typeset h3 .headerlink {
+  margin-left: 0.3em;
+}
+
+/* Code blocks: the OpenSCAD editor */
+.md-typeset pre > code {
+  border-left: 4px solid var(--openscad-yellow-dark);
+}
+
+/* Images: rendered models in the preview window */
+.md-typeset img:not(.twemoji):not([src*="logo"]):not(a img) {
+  border-radius: 3px;
+  box-shadow: 0 0 0 3px var(--openscad-yellow), 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Footer: the console */
+.md-footer {
+  border-top: 3px solid var(--openscad-yellow);
+}
+
+/* White letters on the dark header and tabs */
+.md-header,
+.md-header .md-header__title,
+.md-header .md-header__button,
+.md-header .md-source,
+.md-tabs,
+.md-tabs__link {
+  color: #fff;
+}
+
+/* Respect users that do not want moving things */
+@media (prefers-reduced-motion: reduce) {
+  .md-header::after { animation: none; }
+}
+
+/* White letters on the dark footer */
+.md-footer,
+.md-footer__link,
+.md-footer__title,
+.md-footer__direction,
+.md-footer-meta,
+.md-footer-meta a,
+.md-copyright,
+.md-copyright a,
+html .md-footer-meta.md-typeset a:not(:focus, :hover),
+html .md-footer-meta.md-typeset a {
+  color: #fff;
+}
