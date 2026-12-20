@@ -1,5 +1,8 @@
 *.html
 
+# Keep the theme overrides, e.g. the 404 page
+!overrides/*.html
+
 # Zensical website build output
 /site/
 .cache/
